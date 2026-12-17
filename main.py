@@ -37,6 +37,8 @@ def enforce_gate(message: str) -> None:
         problems.append(f"{len(message)} chars over the {CAP} cap")
     if not message.endswith("."):
         problems.append("must finish with a period")
+    if message != message.strip():
+        problems.append("no leading or trailing whitespace")
     if problems:
         raise ValueError("; ".join(problems))
 
